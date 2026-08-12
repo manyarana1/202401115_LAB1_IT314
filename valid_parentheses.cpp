@@ -10,7 +10,8 @@ bool isValid(string s) {
         if (c == '(' || c == '{' || c == '[') {
             st.push(c);
         }
-        else {
+         // FIX: Explicitly handle only closing brackets
+        else if (c == ')' || c == '}' || c == ']') {
             if (st.empty())
                 return false;
 
@@ -24,9 +25,15 @@ bool isValid(string s) {
 
             st.pop();
         }
+        // FIX: Reject characters that are not brackets
+        else {
+            // Invalid character
+            return false;
+        }
     }
 
-    return true;
+    // Check for unmatched opening brackets
+    return st.empty();
 }
 
 int main() {
